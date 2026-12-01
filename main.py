@@ -15,6 +15,11 @@ LINE = (
     "but you actually own a piece of it."
 )
 
+# The gate allows 1-200 characters on a single line: fail loudly here
+# instead of ever writing an over-long or multi-line entry.
+assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} chars, cap is 200"
+assert "\n" not in LINE, "entry must be a single line"
+
 
 def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
